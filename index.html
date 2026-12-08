@@ -3,20 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Franco Keyboard – كيبورد فرانكو</title>
-<meta name="description" content="كيبورد أندرويد مجاني بيحوّل العربي لفرانكو.">
+<title>Franco Keyboard – كيبورد فرانكو | Arabic to Franco (Arabizi) for Android</title>
+<meta name="description" content="كيبورد أندرويد مجاني بيحوّل كتابتك العربي لفرانكو (عربيزي) بلهجة مصرية، مع اقتراحات ذكية وحافظة وترجمة وثيمات. Free Android keyboard that converts Arabic to Franco / Arabizi as you type.">
+<meta name="keywords" content="كيبورد فرانكو, تحويل العربي لفرانكو, فرانكو عربي, عربيزي, Arabizi keyboard, Franco Arabic keyboard, Egyptian Arabic keyboard, Android keyboard">
+<link rel="canonical" href="https://giga-cmd.github.io/">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta property="og:site_name" content="Franco Keyboard">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Franco Keyboard","url":"https://giga-cmd.github.io/"}
 </script>
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;background:#0f1020;color:#f3f3fa;font-family:system-ui,sans-serif}img{width:140px;border-radius:30px;margin:auto}a{color:#fff;background:#7c5cff;padding:12px 26px;border-radius:30px;text-decoration:none}</style>
+<meta property="og:title" content="Franco Keyboard – كيبورد فرانكو">
+<meta property="og:description" content="اكتب عربي… يطلع فرانكو. Type Arabic, get Franco. Free Android keyboard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://giga-cmd.github.io/">
+<meta name="theme-color" content="#0f1020">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Franco Keyboard","alternateName":"كيبورد فرانكو","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 7.0+","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free Android keyboard that converts Arabic typing into Franco-Arab (Arabizi), tuned for Egyptian Arabic.","downloadUrl":"https://github.com/giga-cmd/franco-keyboard/releases","author":{"@type":"Person","name":"Saif"}}
+</script>
+<style>
+:root{--bg:#0f1020;--card:#181a30;--ink:#f3f3fa;--mut:#a9abc4;--a:#7c8cff;--b:#c26bff;--ln:#2a2d4a}
+@media (prefers-color-scheme:light){:root[data-t="auto"]{--bg:#f6f6fc;--card:#fff;--ink:#16172b;--mut:#5b5e7a;--ln:#e2e3f0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.w{max-width:960px;margin:0 auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-weight:800;font-size:18px}
+button.lang{background:transparent;color:var(--ink);border:1px solid var(--ln);border-radius:20px;padding:6px 14px;cursor:pointer;font:inherit}
+.hero{text-align:center;padding:56px 0 40px}
+.hero .ic{font-size:56px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.2;margin:8px 0 12px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:640px;margin:0 auto 24px;font-size:18px}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:30px}
+.sub{color:var(--mut);font-size:14px;margin-top:10px}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0}
+.demo div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;text-align:center}
+.demo small{color:var(--mut)}
+html[lang=ar] .demo small[data-l=ar],html[lang=en] .demo small[data-l=en]{display:block}
+.demo b{font-size:20px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+h2{font-size:26px;margin:44px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p,.card li{color:var(--mut);margin:4px 0}
+.card ul{padding-inline-start:18px;margin:6px 0 0}
+ol.steps{padding-inline-start:22px}
+details{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+footer{border-top:1px solid var(--ln);margin-top:56px;padding:24px 0;text-align:center;color:var(--mut);font-size:14px}
+[data-l]{display:none}
+html[lang=ar] [data-l=ar],html[lang=en] [data-l=en]{display:revert}
+html[lang=en]{direction:ltr}
+@media(max-width:560px){.demo{grid-template-columns:1fr}}
+</style>
 </head>
-<body>
-<img src="/icon.png" alt="Franco Keyboard">
-<h1>Franco Keyboard</h1>
-<p>اكتب عربي… يطلع فرانكو</p>
-<p><a href="/franco-keyboard/">صفحة التطبيق</a></p>
+<body data-t="auto">
+<div class="w">
+<header>
+  <div class="logo">⌨ Franco Keyboard</div>
+  <button class="lang" id="lb">English</button>
+</header>
+
+<section class="hero">
+  <div class="ic">⌨</div>
+  <h1><span data-l="ar">اكتب عربي… يطلع فرانكو</span><span data-l="en">Type Arabic. Get Franco.</span></h1>
+  <p data-l="ar">كيبورد أندرويد مجاني بيحوّل كتابتك العربي لفرانكو (عربيزي) بالطريقة اللي المصريين بيكتبوا بيها فعلاً، من غير ما تبدّل لغات أو تفتكر الأرقام.</p>
+  <p data-l="en">A free Android keyboard that turns Arabic typing into Franco-Arab (Arabizi) the way Egyptians actually write it — no layout switching, no memorizing numbers.</p>
+  <a class="btn" href="https://github.com/giga-cmd/franco-keyboard/releases"><span data-l="ar">⬇ نزّل التطبيق (APK)</span><span data-l="en">⬇ Download the APK</span></a>
+  <div class="sub"><span data-l="ar">مجاني · أندرويد 7 وأحدث · من تطوير Saif</span><span data-l="en">Free · Android 7.0+ · Made by Saif</span></div>
+</section>
+
+<div class="demo">
+  <div><small data-l="ar">بتكتب</small><small data-l="en">You type</small><b>عايز اروح</b></div>
+  <div><small data-l="ar">يطلع</small><small data-l="en">You get</small><b class="ltr">3ayez aro7</b></div>
+</div>
+
+<p style="text-align:center"><img src="/franco-keyboard/fk-demo-chat.png" alt="Franco Keyboard demo" style="max-width:300px;width:100%;border-radius:18px;border:1px solid var(--ln)"><br><small style="color:var(--mut)"><span data-l="ar">صورة توضيحية</span><span data-l="en">Illustrative mockup</span></small></p>
+<h2 data-l="ar">إيه هو فرانكو؟</h2><h2 data-l="en">What is Franco / Arabizi?</h2>
+<p data-l="ar">فرانكو (أو عربيزي) هو كتابة الكلام العربي بحروف لاتينية وأرقام، زي <span class="ltr">3ayez</span> و<span class="ltr">7abibi</span> و<span class="ltr">ezayak</span>. ناس كتير بتستخدمه في الشات، لكن كتابته على كيبورد عادي بتاخد وقت وبتتغلط. كيبورد فرانكو بيعمل الشغل ده عنك.</p>
+<p data-l="en">Franco (Arabizi) is Arabic written with Latin letters and numbers, like <span class="ltr">3ayez</span>, <span class="ltr">7abibi</span>, <span class="ltr">ezayak</span>. It is common in chats, but typing it on a regular keyboard is slow and error-prone. Franco Keyboard does the work for you.</p>
+
+<h2 data-l="ar">المميزات</h2><h2 data-l="en">Features</h2>
+<div class="grid">
+  <div class="card"><h3 data-l="ar">تحويل أثناء الكتابة</h3><h3 data-l="en">Convert as you type</h3>
+    <p data-l="ar">قاموس لكلمات مصرية شائعة + قواعد إملاء لباقي الكلمات. بيفهم و العطف، يا النداء، ال التعريف، والأفعال الماضية.</p>
+    <p data-l="en">A dictionary of common Egyptian words plus spelling rules for the rest. Understands the conjunction و, the vocative يا, the article ال and past-tense verbs.</p></div>
+  <div class="card"><h3 data-l="ar">اختيار طريقة الكتابة</h3><h3 data-l="en">Choose the spelling</h3>
+    <p data-l="ar">ثلاثة أشكال (كامل، مختصر، مضغوط). آخر الكلمة ه بتطلعلك a / o / e / h عشان تختار المؤنث أو المذكر. وضغطة طويلة على الاقتراح بتفتح طرق كتابة تانية وبتحفظ اختيارك.</p>
+    <p data-l="en">Three styles (full, short, compact). For words ending in ه you get a / o / e / h to pick feminine or masculine. Long-press a suggestion for other spellings; your choice is remembered.</p></div>
+  <div class="card"><h3 data-l="ar">فرانكو ← عربي</h3><h3 data-l="en">Franco → Arabic</h3>
+    <p data-l="ar">أداة بتحوّل الفرانكو لعربي بإملاء سليم من القاموس وكلماتك المحفوظة.</p>
+    <p data-l="en">A tool that turns Franco text back into proper Arabic using the dictionary and your saved words.</p></div>
+  <div class="card"><h3 data-l="ar">اقتراحات ذكية</h3><h3 data-l="en">Smart suggestions</h3>
+    <p data-l="ar">اقتراحات عربي وإنجليزي، الكلمة اللي بعدها، تصحيح الإملاء، وتنبيه لو كتبت على لغة غلط. بيتعلّم كلماتك على موبايلك بس.</p>
+    <p data-l="en">Arabic and English suggestions, next word, spelling fixes, and a hint when you typed on the wrong layout. Learns your words on your phone only.</p></div>
+  <div class="card"><h3 data-l="ar">مدير الحافظة</h3><h3 data-l="en">Clipboard manager</h3>
+    <p data-l="ar">سجل لما بتنسخه، عناصر مثبّتة، استيراد، وشريط فوق الكيبورد للي نسخته لسه.</p>
+    <p data-l="en">History of what you copy, pinned items, import, and a chip above the keys for what you just copied.</p></div>
+  <div class="card"><h3 data-l="ar">أدوات</h3><h3 data-l="en">Tools</h3>
+    <ul data-l="ar"><li>ترجمة (أونلاين وبديل بدون نت)</li><li>تلخيص</li><li>تشفير وفك تشفير</li><li>كتابة بالصوت</li><li>آلة حاسبة سريعة</li></ul>
+    <ul data-l="en"><li>Translation (online + offline fallback)</li><li>Summarize</li><li>Encrypt / Decrypt</li><li>Voice typing</li><li>Quick calculator</li></ul></div>
+  <div class="card"><h3 data-l="ar">الشكل</h3><h3 data-l="en">Look &amp; feel</h3>
+    <p data-l="ar">ثيمات وألوان وخلفيات من صورة أو فيديو قصير، وتغيير حجم الكيبورد. واجهة التطبيق عربي أو إنجليزي.</p>
+    <p data-l="en">Themes, colors, backgrounds from an image or short video, and keyboard resizing. App interface in Arabic or English.</p></div>
+  <div class="card"><h3 data-l="ar">الخصوصية</h3><h3 data-l="en">Privacy</h3>
+    <p data-l="ar">وضع خفي، ولا تعلّم في خانات الباسورد، وتشفير للعناصر المحفوظة. التحويل والاقتراحات على موبايلك. تسجيل الدخول بجوجل اختياري.</p>
+    <p data-l="en">Incognito mode, no learning in password fields, encrypted saved items. Conversion and suggestions run on your phone. Google sign-in is optional.</p></div>
+  <div class="card"><h3 data-l="ar">حسابي (اختياري)</h3><h3 data-l="en">My account (optional)</h3>
+    <p data-l="ar">نسخ احتياطي للإعدادات، مزامنة الكلمات والحافظة المثبّتة بين موبايلاتك، وإحصائيات الكتابة.</p>
+    <p data-l="en">Settings backup, sync of learned words and pinned clipboard across phones, and typing statistics.</p></div>
+</div>
+
+<h2 data-l="ar">التثبيت</h2><h2 data-l="en">Install</h2>
+<ol class="steps" data-l="ar">
+  <li>افتح صفحة <a href="https://github.com/giga-cmd/franco-keyboard/releases" style="color:var(--a)">Releases</a> ونزّل أحدث ملف APK.</li>
+  <li>لما أندرويد يسألك، اسمح بتثبيت التطبيقات من المتصفح ثم ثبّت.</li>
+  <li>افتح التطبيق: «تفعيل الكيبورد» ثم «اختيار الكيبورد».</li>
+  <li>اكتب عربي… وهيطلع فرانكو.</li>
+</ol>
+<ol class="steps" data-l="en">
+  <li>Open <a href="https://github.com/giga-cmd/franco-keyboard/releases" style="color:var(--a)">Releases</a> and download the latest APK.</li>
+  <li>When Android asks, allow installs from your browser, then install.</li>
+  <li>Open the app: “Enable keyboard”, then “Choose keyboard”.</li>
+  <li>Type Arabic — Franco comes out.</li>
+</ol>
+
+<h2 data-l="ar">أسئلة شائعة</h2><h2 data-l="en">FAQ</h2>
+<details><summary><span data-l="ar">هو مجاني؟</span><span data-l="en">Is it free?</span></summary><p data-l="ar">أيوه، مجاني.</p><p data-l="en">Yes.</p></details>
+<details><summary><span data-l="ar">بيبعت اللي بكتبه لسيرفر؟</span><span data-l="en">Does it send what I type to a server?</span></summary>
+<p data-l="ar">التحويل والاقتراحات والتعلّم على موبايلك. الأدوات اللي انت بتختارها زي الترجمة الأونلاين بتبعت النص اللي بتطلب ترجمته بس.</p>
+<p data-l="en">Conversion, suggestions and learning run on your phone. Tools you choose to use, such as online translation, send only the text you ask to translate.</p></details>
+<details><summary><span data-l="ar">أنهي نسخ أندرويد؟</span><span data-l="en">Which Android versions?</span></summary><p data-l="ar">أندرويد 7.0 وأحدث.</p><p data-l="en">Android 7.0 and up.</p></details>
+<details><summary><span data-l="ar">الكلمة اتكتبت بشكل مش عاجبني؟</span><span data-l="en">A word was spelled differently than I like?</span></summary>
+<p data-l="ar">اضغط ضغطة طويلة على الاقتراح واختار الشكل اللي عايزه، والكيبورد هيفتكره.</p>
+<p data-l="en">Long-press the suggestion and pick another spelling; the keyboard remembers it.</p></details>
+</div>
+<footer><div class="w">Made by Saif · <a href="https://github.com/giga-cmd/franco-keyboard" style="color:var(--a)">GitHub</a></div></footer>
+<script>
+(function(){
+var h=document.documentElement,b=document.getElementById('lb');
+function set(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';try{localStorage.setItem('l',l)}catch(e){}}
+var s='ar';try{s=localStorage.getItem('l')||'ar'}catch(e){}
+set(s);b.onclick=function(){set(h.lang==='ar'?'en':'ar')};
+})();
+</script>
 </body>
 </html>
